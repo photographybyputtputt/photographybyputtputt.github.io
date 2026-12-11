@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The World, Tiny — Photography by PuttPutt</title>
+  <meta name="description" content="The world as I see it, one small thing at a time. Photography by PuttPutt.">
+  <meta name="theme-color" content="#FBF5EF">
+  <link rel="canonical" href="https://photographybyputtputt.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E">
+  <meta property="og:site_name" content="The World, Tiny">
+  <meta property="og:title" content="The World, Tiny — Photography by PuttPutt">
+  <meta property="og:description" content="The world as I see it, one small thing at a time. Photography by PuttPutt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://photographybyputtputt.github.io/">
+  <meta property="og:image" content="https://photographybyputtputt.github.io/images/01-hoverfly.jpg">
+  <meta property="og:image:alt" content="Hoverfly on a daisy">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="1428">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The World, Tiny — Photography by PuttPutt">
+  <meta name="twitter:description" content="The world as I see it, one small thing at a time. Photography by PuttPutt.">
+  <meta name="twitter:image" content="https://photographybyputtputt.github.io/images/01-hoverfly.jpg">
+  <meta name="twitter:image:alt" content="Hoverfly on a daisy">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="byline">Photography by PuttPutt</p>
+    <h1>The World, Tiny</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="intro">The world as I see it, one small thing at a time.</p>
+  </header>
+
+  <main>
+    <noscript><p class="fallback">Enable JavaScript to view the photographs.</p></noscript>
+    <p id="gallery-fallback" class="fallback" hidden>The photographs could not be loaded.</p>
+    <div id="gallery" class="gallery" aria-label="Photographs"></div>
+  </main>
+
+  <footer>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="credit">Photography by PuttPutt</p>
+    <div class="hello">
+      <a href="mailto:photographybyputtputt@gmail.com?subject=Hello%20from%20your%20gallery">Say hello</a>
+      <p class="address">photographybyputtputt@gmail.com</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="">
+      <div class="lightbox-top">
+        <p class="lightbox-status">
+          <span id="lightbox-count" class="lightbox-count"></span>
+          <span id="lightbox-collection" class="lightbox-collection" hidden></span>
+        </p>
+        <button type="button" id="lightbox-close">Close</button>
+      </div>
+      <div id="lightbox-body" class="lightbox-body">
+        <div class="lightbox-stage">
+          <img id="lightbox-img" alt="">
+        </div>
+        <div id="lightbox-story" class="lightbox-story" hidden></div>
+      </div>
+      <div class="lightbox-bottom">
+        <button type="button" id="lightbox-prev" aria-label="Previous photo">‹ Prev</button>
+        <p id="lightbox-tiny" class="lightbox-tiny"></p>
+        <button type="button" id="lightbox-next" aria-label="Next photo">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
