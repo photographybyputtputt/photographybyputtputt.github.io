@@ -1,3 +1,3 @@
 # The World, Tiny
 
-A photography gallery by PuttPutt.
+A photography gallery by PuttPutt, including photographs from 2024.

@@ -179,8 +179,38 @@ footer .rule {
   color: #8B706B;
 }
 
+.site-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 32px 0 0;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  color: #C9707A;
+  text-decoration: none;
+  border-bottom: 1px solid #D9A441;
+  padding: 2px 2px 3px;
+}
+
+.site-nav a[aria-current="page"] {
+  color: #B85C38;
+  border-bottom-color: transparent;
+}
+
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+
 .photo:focus-visible,
-.hello a:focus-visible {
+.hello a:focus-visible,
+.site-nav a:focus-visible {
   outline: 2px solid #B85C38;
   outline-offset: 3px;
 }
@@ -200,6 +230,11 @@ footer .rule {
 
   figcaption {
     font-size: 16px;
+  }
+
+  .year-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 22px;
   }
 }
 
