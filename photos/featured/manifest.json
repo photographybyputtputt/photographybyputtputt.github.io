@@ -1,0 +1,146 @@
+[
+  {
+    "filename": "pinecone-forest-floor.jpg",
+    "title": "Forest Floor Pinecone",
+    "alt": "Closed pinecone resting among pine needles and autumn leaves",
+    "width": 2000,
+    "height": 1328,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "golden-dandelion-close.jpg",
+    "title": "Golden Dandelion",
+    "alt": "Sunlit golden dandelion bloom in soft woodland greenery",
+    "width": 2000,
+    "height": 1711,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "white-trillium-profile.jpg",
+    "title": "Woodland Trillium",
+    "alt": "White trillium blossom angled among green leaves in dappled light",
+    "width": 1328,
+    "height": 2000,
+    "aspect": "portrait"
+  },
+  {
+    "filename": "pinecone-on-branch.jpg",
+    "title": "Perched Pinecone",
+    "alt": "Small upright pinecone on a textured branch against warm golden bokeh",
+    "width": 1328,
+    "height": 2000,
+    "aspect": "portrait"
+  },
+  {
+    "filename": "dandelion-black-beetle.jpg",
+    "title": "Dandelion Visitor",
+    "alt": "Bright yellow dandelion with a small black beetle nestled in the center",
+    "width": 2000,
+    "height": 1995,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "white-trillium-overhead.jpg",
+    "title": "Three-Petaled Trillium",
+    "alt": "Crisp white trillium flower photographed from above against dark leaves",
+    "width": 2000,
+    "height": 1784,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "birch-catkin-spring-leaves.jpg",
+    "title": "Spring Catkin",
+    "alt": "Hanging catkin and fresh green spring leaves on a slender twig",
+    "width": 1328,
+    "height": 2000,
+    "aspect": "portrait"
+  },
+  {
+    "filename": "dandelion-full-bloom-macro.jpg",
+    "title": "Full Bloom Dandelion",
+    "alt": "Full-frame macro of a vibrant yellow dandelion with a tiny insect among the petals",
+    "width": 2000,
+    "height": 1790,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "dandelion-hoverfly.jpg",
+    "title": "Golden Landing",
+    "alt": "Bright yellow dandelion in profile with a small fly perched on its petals",
+    "width": 2000,
+    "height": 1328,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "dandelion-twin-beetles.jpg",
+    "title": "Hidden Beetles",
+    "alt": "Close-up of a golden dandelion with two tiny dark beetles tucked near the center",
+    "width": 2000,
+    "height": 1355,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "dandelion-ants.jpg",
+    "title": "Ants on Gold",
+    "alt": "Sunlit dandelion blossom with tiny ants exploring the petals",
+    "width": 2000,
+    "height": 1328,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "dandelion-sunburst-macro.jpg",
+    "title": "Dandelion Sunburst",
+    "alt": "Overhead macro of a radiating golden dandelion with a tiny insect inside",
+    "width": 1982,
+    "height": 2000,
+    "aspect": "portrait"
+  },
+  {
+    "filename": "fern-spore-frond.jpg",
+    "title": "Fertile Fern Frond",
+    "alt": "Dark textured fern spore frond rising against lush green foliage",
+    "width": 1274,
+    "height": 2000,
+    "aspect": "portrait"
+  },
+  {
+    "filename": "dandelion-trio.jpg",
+    "title": "Dandelion Trio",
+    "alt": "Three glowing yellow dandelions in staggered focus against green grass",
+    "width": 2000,
+    "height": 1645,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "crimson-hibiscus-bud.jpg",
+    "title": "Crimson Bud",
+    "alt": "Rich red flower bud curling open with delicate green sepals",
+    "width": 2000,
+    "height": 1328,
+    "aspect": "landscape"
+  },
+  {
+    "filename": "orange-marigold-bloom.jpg",
+    "title": "Marigold Glow",
+    "alt": "Vibrant ruffled orange marigold glowing against a deep dark background",
+    "width": 1692,
+    "height": 2000,
+    "aspect": "portrait"
+  },
+  {
+    "filename": "nasturtium-heart-macro.jpg",
+    "title": "Nasturtium Heart",
+    "alt": "Fiery orange and crimson macro looking deep into a nasturtium flower",
+    "width": 1520,
+    "height": 2000,
+    "aspect": "portrait"
+  },
+  {
+    "filename": "pepper-plush-fish.jpg",
+    "title": "Pepper & Her Fish",
+    "alt": "Black cat peeking out from under a dark coat with her pink plush fish toy",
+    "width": 1446,
+    "height": 2000,
+    "aspect": "portrait"
+  }
+]
