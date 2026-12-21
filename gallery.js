@@ -20,10 +20,13 @@
     document.querySelector("footer")
   ];
 
+  var featuredGridEl = document.getElementById("featured-grid");
   var photos = [];
+  var featuredPhotos = [];
   var collections = {};
   var figures = [];
-  var openIndex = null;
+  var featuredGridFigures = [];
+  var active = { kind: "gallery", index: null };
   var restoreFocus = null;
   var lockedScroll = 0;
   var suppressClick = false;
@@ -39,8 +42,39 @@
       .filter(Boolean);
   }
 
-  function imageSrc(file) {
-    return "images/" + encodeURIComponent(file);
+  function srcFor(kind, file) {
+    var name = String(file || "").split("/").pop();
+    if (!name || name === "." || name === "..") return "";
+    var folder = kind === "featured" ? "photos/featured/" : "images/";
+    return folder + encodeURIComponent(name);
+  }
+
+  function placeMasonry(container, items, cols) {
+    var buckets = [];
+    var heights = [];
+    var c;
+    for (c = 0; c < cols; c++) {
+      buckets.push([]);
+      heights.push(0);
+    }
+    items.forEach(function (figure) {
+      var aspect = Number(figure.dataset.aspect);
+      if (!aspect || aspect <= 0) aspect = 1;
+      var shortest = 0;
+      for (c = 1; c < cols; c++) {
+        if (heights[c] < heights[shortest] - 0.001) shortest = c;
+      }
+      buckets[shortest].push(figure);
+      heights[shortest] += aspect + 0.12;
+    });
+    container.replaceChildren();
+    buckets.forEach(function (columnItems) {
+      var column = document.createElement("div");
+      column.className = "column";
+      columnItems.forEach(function (figure) { column.appendChild(figure); });
+      container.appendChild(column);
+    });
+    container.classList.add("is-masonry");
   }
 
   function normalizePhoto(raw) {
@@ -71,32 +105,12 @@
 
   function layout() {
     if (!figures.length) return;
-    var cols = wideQuery.matches ? 3 : 2;
-    var buckets = [];
-    var heights = [];
-    var c;
-    for (c = 0; c < cols; c++) {
-      buckets.push([]);
-      heights.push(0);
-    }
-    figures.forEach(function (figure) {
-      var aspect = Number(figure.dataset.aspect);
-      if (!aspect || aspect <= 0) aspect = 1;
-      var shortest = 0;
-      for (c = 1; c < cols; c++) {
-        if (heights[c] < heights[shortest] - 0.001) shortest = c;
-      }
-      buckets[shortest].push(figure);
-      heights[shortest] += aspect + 0.12;
-    });
-    galleryEl.replaceChildren();
-    buckets.forEach(function (items) {
-      var column = document.createElement("div");
-      column.className = "column";
-      items.forEach(function (figure) { column.appendChild(figure); });
-      galleryEl.appendChild(column);
-    });
-    galleryEl.classList.add("is-masonry");
+    placeMasonry(galleryEl, figures, wideQuery.matches ? 3 : 2);
+  }
+
+  function layoutFeatured() {
+    if (!featuredGridEl || !featuredGridFigures.length) return;
+    placeMasonry(featuredGridEl, featuredGridFigures, wideQuery.matches ? 3 : 2);
   }
 
   function build() {
@@ -112,7 +126,7 @@
       button.setAttribute("aria-label", "Enlarge: " + photo.caption);
 
       var img = document.createElement("img");
-      img.src = imageSrc(photo.file);
+      img.src = srcFor("gallery", photo.file);
       img.alt = photo.alt;
       img.decoding = "async";
       if (photo.width && photo.height) {
@@ -127,11 +141,10 @@
           layout();
         });
       }
-      if (index === 0) img.setAttribute("fetchpriority", "high");
-      img.loading = index < 6 ? "eager" : "lazy";
+      img.loading = "lazy";
 
       button.appendChild(img);
-      button.addEventListener("click", function () { openAt(index); });
+      button.addEventListener("click", function () { openAt("gallery", index); });
 
       var caption = document.createElement("figcaption");
       caption.textContent = photo.caption;
@@ -141,17 +154,35 @@
     });
   }
 
-  function cycleFor(index) {
+  function listFor(kind) {
+    return kind === "featured" ? featuredPhotos : photos;
+  }
+
+  function cycleFor(kind, index) {
+    if (kind === "featured") {
+      return {
+        members: featuredPhotos.map(function (_, i) { return i; }),
+        id: "featured",
+        title: "Featured"
+      };
+    }
     var id = photos[index].collection;
     if (id && Object.prototype.hasOwnProperty.call(collections, id)) {
       var members = [];
       photos.forEach(function (photo, i) {
         if (photo.collection === id) members.push(i);
       });
-      if (members.length) return { members: members, id: id };
+      if (members.length) {
+        var col = collections[id];
+        var title = col && typeof col.title === "string" ? col.title : "";
+        return { members: members, id: id, title: title };
+      }
     }
-    var all = photos.map(function (_, i) { return i; });
-    return { members: all, id: null };
+    return {
+      members: photos.map(function (_, i) { return i; }),
+      id: null,
+      title: ""
+    };
   }
 
   function renderStory(caption, parts) {
@@ -171,26 +202,28 @@
     });
   }
 
-  function preloadAround(index) {
-    var info = cycleFor(index);
+  function preloadAround(kind, index) {
+    var info = cycleFor(kind, index);
+    var list = listFor(kind);
     var pos = info.members.indexOf(index);
     if (pos < 0) return;
     [-1, 1].forEach(function (delta) {
       var next = info.members[(pos + delta + info.members.length) % info.members.length];
       var pre = new Image();
-      pre.src = imageSrc(photos[next].file);
+      pre.src = srcFor(kind, list[next].file);
     });
   }
 
-  function show(index) {
-    openIndex = index;
-    var photo = photos[index];
-    var info = cycleFor(index);
+  function show(kind, index) {
+    active.kind = kind;
+    active.index = index;
+    var photo = listFor(kind)[index];
+    var info = cycleFor(kind, index);
     var pos = info.members.indexOf(index);
     var parts = paragraphs(photo.story);
     var hasStory = parts.length > 0;
 
-    imgEl.src = imageSrc(photo.file);
+    imgEl.src = srcFor(kind, photo.file);
     imgEl.alt = photo.alt;
     imgEl.removeAttribute("width");
     imgEl.removeAttribute("height");
@@ -211,10 +244,9 @@
 
     if (info.id) {
       countEl.textContent = (pos + 1) + " of " + info.members.length;
-      var title = collections[info.id] && collections[info.id].title;
-      if (title) {
+      if (info.title) {
         collectionEl.hidden = false;
-        collectionEl.textContent = title;
+        collectionEl.textContent = info.title;
       } else {
         collectionEl.hidden = true;
         collectionEl.textContent = "";
@@ -227,7 +259,7 @@
 
     panel.setAttribute("aria-label", photo.caption);
     bodyEl.scrollTop = 0;
-    preloadAround(index);
+    preloadAround(kind, index);
   }
 
   function lockPage() {
@@ -248,14 +280,14 @@
     window.scrollTo(0, lockedScroll);
   }
 
-  function openAt(index) {
+  function openAt(kind, index) {
     var already = !lightbox.hidden;
     if (!already) {
       restoreFocus = document.activeElement;
       lightbox.hidden = false;
       lockPage();
     }
-    show(index);
+    show(kind, index);
     if (!already) closeBtn.focus();
   }
 
@@ -263,7 +295,8 @@
     if (lightbox.hidden) return;
     lightbox.hidden = true;
     lightbox.classList.remove("has-story", "is-collection");
-    openIndex = null;
+    active.index = null;
+    active.kind = "gallery";
     unlockPage();
     if (restoreFocus && typeof restoreFocus.focus === "function") {
       restoreFocus.focus({ preventScroll: true });
@@ -272,12 +305,12 @@
   }
 
   function step(delta) {
-    if (openIndex === null) return;
-    var info = cycleFor(openIndex);
-    var pos = info.members.indexOf(openIndex);
+    if (active.index === null) return;
+    var info = cycleFor(active.kind, active.index);
+    var pos = info.members.indexOf(active.index);
     if (pos < 0) return;
     var next = info.members[(pos + delta + info.members.length) % info.members.length];
-    show(next);
+    show(active.kind, next);
   }
 
   closeBtn.addEventListener("click", close);
@@ -332,10 +365,41 @@
     step(dx < 0 ? 1 : -1);
   }, { passive: true });
 
+  function relayout() {
+    layout();
+    layoutFeatured();
+  }
+
   if (typeof wideQuery.addEventListener === "function") {
-    wideQuery.addEventListener("change", layout);
+    wideQuery.addEventListener("change", relayout);
   } else if (typeof wideQuery.addListener === "function") {
-    wideQuery.addListener(layout);
+    wideQuery.addListener(relayout);
+  }
+
+  function initFeatured() {
+    if (!featuredGridEl) return;
+    var nodes = document.querySelectorAll(".featured figure[data-index]");
+    if (!nodes.length) return;
+    featuredPhotos = new Array(nodes.length);
+    Array.prototype.forEach.call(nodes, function (figure) {
+      var index = Number(figure.dataset.index);
+      var img = figure.querySelector("img");
+      var caption = figure.querySelector("figcaption");
+      var button = figure.querySelector("button");
+      if (!img || !caption || !button || !isFinite(index)) return;
+      featuredPhotos[index] = {
+        file: figure.dataset.file || "",
+        caption: caption.textContent.trim(),
+        alt: img.alt,
+        width: Number(img.getAttribute("width")) || 0,
+        height: Number(img.getAttribute("height")) || 0,
+        story: ""
+      };
+      button.addEventListener("click", function () { openAt("featured", index); });
+    });
+    featuredPhotos = featuredPhotos.filter(Boolean);
+    featuredGridFigures = Array.prototype.slice.call(featuredGridEl.querySelectorAll("figure"));
+    layoutFeatured();
   }
 
   function init() {
@@ -366,5 +430,6 @@
       });
   }
 
+  initFeatured();
   init();
 })();
